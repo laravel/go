@@ -3,8 +3,8 @@ package commands
 import (
 	"context"
 
-	"github.com/laravel/go-framework/console"
-	"github.com/laravel/go-framework/inspiring"
+	"go.laravel.com/console"
+	"go.laravel.com/inspiring"
 )
 
 // Inspire prints an inspiring quote.

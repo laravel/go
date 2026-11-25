@@ -1,6 +1,6 @@
 package commands
 
-import laravel "github.com/laravel/go-framework"
+import laravel "go.laravel.com"
 
 var All = []laravel.Command{
 	&Inspire{},

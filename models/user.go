@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/laravel/go-framework/auth"
+	"go.laravel.com/auth"
 )
 
 type User struct {

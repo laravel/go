@@ -3,7 +3,7 @@ package feature_test
 import (
 	"testing"
 
-	laravel "github.com/laravel/go-framework"
+	laravel "go.laravel.com"
 
 	"app/tests"
 )

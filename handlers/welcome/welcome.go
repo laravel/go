@@ -1,9 +1,9 @@
 package welcome
 
 import (
-	laravel "github.com/laravel/go-framework"
-	"github.com/laravel/go-framework/inertia"
-	"github.com/laravel/go-framework/web"
+	laravel "go.laravel.com"
+	"go.laravel.com/inertia"
+	"go.laravel.com/web"
 )
 
 func Show(r *web.Request) *web.Response {

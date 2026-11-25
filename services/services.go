@@ -3,8 +3,8 @@ package services
 import (
 	"context"
 
-	laravel "github.com/laravel/go-framework"
-	"github.com/laravel/go-framework/config"
+	laravel "go.laravel.com"
+	"go.laravel.com/config"
 )
 
 type Services struct{}

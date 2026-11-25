@@ -1,8 +1,8 @@
 package routes
 
 import (
-	"github.com/laravel/go-framework/routing"
-	"github.com/laravel/go-framework/web"
+	"go.laravel.com/routing"
+	"go.laravel.com/web"
 )
 
 func Channels(channel *routing.Channels) {

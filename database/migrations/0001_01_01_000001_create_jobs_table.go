@@ -3,7 +3,7 @@ package migrations
 import (
 	"context"
 
-	"github.com/laravel/go-framework/schema"
+	"go.laravel.com/schema"
 )
 
 func createJobsTable(ctx context.Context) error {

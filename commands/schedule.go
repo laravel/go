@@ -3,7 +3,7 @@ package commands
 import (
 	"context"
 
-	"github.com/laravel/go-framework/schedule"
+	"go.laravel.com/schedule"
 )
 
 func Schedule(ctx context.Context, s *schedule.Schedule) {

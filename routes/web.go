@@ -3,9 +3,9 @@ package routes
 import (
 	"net/http"
 
-	"github.com/laravel/go-framework/config"
-	"github.com/laravel/go-framework/routing"
-	"github.com/laravel/go-framework/web"
+	"go.laravel.com/config"
+	"go.laravel.com/routing"
+	"go.laravel.com/web"
 
 	"app/handlers/welcome"
 )

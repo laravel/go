@@ -3,7 +3,7 @@ package seeders
 import (
 	"context"
 
-	laravel "github.com/laravel/go-framework"
+	laravel "go.laravel.com"
 
 	"app/database/factories"
 	"app/models"

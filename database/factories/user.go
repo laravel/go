@@ -1,7 +1,7 @@
 package factories
 
 import (
-	"github.com/laravel/go-framework/factory"
+	"go.laravel.com/factory"
 
 	"app/models"
 )

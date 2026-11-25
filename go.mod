@@ -4,7 +4,7 @@ go 1.27
 
 ignore ./node_modules
 
-require github.com/laravel/go-framework v0.1.0
+require go.laravel.com v0.1.0
 
 require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
@@ -44,4 +44,4 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-replace github.com/laravel/go-framework => ../go-framework
+replace go.laravel.com => ../go-framework
