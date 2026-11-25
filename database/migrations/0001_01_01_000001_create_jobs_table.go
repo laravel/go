@@ -12,9 +12,9 @@ func createJobsTable(ctx context.Context) error {
 		table.String("queue").Index()
 		table.LongText("payload")
 		table.Integer("attempts").Default(0)
-		table.BigInteger("reserved_at").Nullable()
-		table.BigInteger("available_at")
-		table.BigInteger("created_at")
+		table.Timestamp("reserved_at").Nullable()
+		table.Timestamp("available_at")
+		table.Timestamp("created_at")
 	})
 	if err != nil {
 		return err
@@ -27,7 +27,7 @@ func createJobsTable(ctx context.Context) error {
 		table.String("queue")
 		table.LongText("payload")
 		table.LongText("error")
-		table.BigInteger("failed_at")
+		table.Timestamp("failed_at")
 	})
 	if err != nil {
 		return err
@@ -40,9 +40,9 @@ func createJobsTable(ctx context.Context) error {
 		table.Integer("pending_jobs")
 		table.Integer("failed_jobs")
 		table.LongText("options")
-		table.BigInteger("created_at")
-		table.BigInteger("cancelled_at").Nullable()
-		table.BigInteger("finished_at").Nullable()
+		table.Timestamp("created_at")
+		table.Timestamp("cancelled_at").Nullable()
+		table.Timestamp("finished_at").Nullable()
 	})
 	if err != nil {
 		return err

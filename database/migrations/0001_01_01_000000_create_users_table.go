@@ -26,6 +26,6 @@ func createUsersTable(ctx context.Context) error {
 		table.String("ip_address").Length(45).Nullable()
 		table.Text("user_agent").Nullable()
 		table.LongText("payload")
-		table.Integer("last_activity").Index()
+		table.Timestamp("last_activity").Index()
 	})
 }
