@@ -11,6 +11,7 @@ import (
 
 	"app/commands"
 	"app/database/migrations"
+	"app/database/schema"
 	"app/database/seeders"
 	"app/jobs"
 	"app/listeners"
@@ -39,6 +40,7 @@ func Options() laravel.Options {
 
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
+		Schema:     schema.Dumps,
 		Seeders:    seeders.All,
 
 		Commands:  commands.All,
