@@ -28,6 +28,8 @@ func createJobsTable(ctx context.Context) error {
 		table.LongText("payload")
 		table.LongText("error")
 		table.Timestamp("failed_at")
+
+		table.Index("connection", "queue", "failed_at")
 	})
 	if err != nil {
 		return err
