@@ -12,10 +12,11 @@ Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-go-apps/scripts
 - `resources/js/app.tsx` — Inertia client entry point.
 - `resources/js/pages/` — Page components matching `inertia.Render("Posts/Index", ...)` → `resources/js/pages/Posts/Index.tsx`.
 - `resources/js/pages/Error.tsx` — Custom Inertia error page.
-- Put reusable components in `resources/js/components/`, layouts in `resources/js/layouts/`, and shared types in `resources/js/types/`. Keep types used by only one page in the page file.
 - `resources/views/app.html` — Root HTML template.
 - `resources/css/app.css` — Tailwind CSS v4 entry point.
 - `bootstrap/app.go` — `inertia.Middleware` configuration, shared props (`share`), and error page.
+
+Put reusable components in `resources/js/components/`, layouts in `resources/js/layouts/`, and shared types in `resources/js/types/`. Keep types used by only one page in the page file.
 
 ## Backend-to-Frontend Conventions
 
