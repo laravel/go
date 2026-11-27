@@ -1,5 +1,5 @@
 // Package schema embeds the schema dumps that schema:dump writes, such as
-// postgres-schema.sql, so migrate can build a new database from the binary
+// default-schema.sql, so migrate can build a new database from the binary
 // after schema:dump --prune deletes the migrations.
 package schema
 
