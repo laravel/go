@@ -1,6 +1,3 @@
-# Air rebuilds and restarts the application when Go code, go.mod, go.sum, or
-# .env changes. A failed build keeps the previous server running. The
-# application reloads open pages on its own once the new server is up.
 tmp_dir = "storage/framework/air"
 
 [build]
