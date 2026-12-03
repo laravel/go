@@ -45,8 +45,12 @@ function Terrain() {
         let cancelled = false;
 
         import('../welcome/terrain')
-            .then(({ renderTerrain }) => renderTerrain(canvas.current!))
+            .then(({ renderTerrain }) => {
+                if (cancelled || !canvas.current) return;
+                return renderTerrain(canvas.current);
+            })
             .then((dispose) => {
+                if (!dispose) return;
                 if (cancelled) return dispose();
                 stop = dispose;
                 setRendering(true);
