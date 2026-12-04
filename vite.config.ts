@@ -4,6 +4,10 @@ import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const host = 'laravel.dev';
 
 export default defineConfig({
     lint: {
@@ -28,7 +32,12 @@ export default defineConfig({
         wgslVitePlugin(),
     ]),
     server: {
-        host: 'localhost',
+        host,
+        hmr: { host },
+        https: {
+            key: fs.readFileSync(path.resolve(__dirname, `tools/certs/${host}-key.pem`)),
+            cert: fs.readFileSync(path.resolve(__dirname, `tools/certs/${host}.pem`)),
+        },
         watch: { ignored: ['**/storage/**'] },
     },
 });
