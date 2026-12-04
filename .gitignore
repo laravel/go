@@ -11,6 +11,7 @@
 /.vscode
 /.zed
 /app
+/app.exe
 /bootstrap/ssr
 /node_modules
 /public/build
