@@ -39,11 +39,13 @@ import (
 	"go.laravel.com/db"
 	"go.laravel.com/mail"
 	"go.laravel.com/mailtest"
+	"go.laravel.com/model"
 	"go.laravel.com/queuetest"
 
 	"app/database/factories"
 	"app/jobs"
 	"app/mails"
+	"app/models"
 	"app/tests"
 )
 
@@ -65,8 +67,13 @@ func TestUsersCanCreateAPost(t *testing.T) {
 		"title":   "Hello World",
 	})
 
+	post, err := model.Query[models.Post]().WhereEq("title", "Hello World").First(client.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	queued.AssertPushed(func(job queuetest.Job[jobs.ProcessPost]) bool {
-		return job.Job.Title == "Hello World"
+		return job.Job.PostID == post.ID
 	})
 
 	emails.AssertQueued(func(m mails.PostPublished, email mail.QueuedEmail) bool {
