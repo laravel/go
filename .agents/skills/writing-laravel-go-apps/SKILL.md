@@ -27,7 +27,7 @@ Start with `<docs>/documentation.md` for the full table of contents, or open the
 | Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md` |
 | Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
 | Inertia, views, head metadata, Vite | `inertia.md`, `views.md`, `head.md`, `vite.md` |
-| Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
+| Time, strings, localization, console commands | `time.md`, `strings.md`, `localization.md`, `console.md` |
 | Testing | `testing.md` |
 
 ## 2. Code Philosophy & File Organization
