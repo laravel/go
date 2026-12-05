@@ -50,7 +50,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	post := models.Post{Title: form.Title, Body: form.Body}
+	post := models.Post{UserID: models.CurrentUser(r).ID, Title: form.Title, Body: &form.Body}
 	if err := model.Create(r, &post); err != nil {
 		return web.Fail(err)
 	}
