@@ -19,6 +19,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 ## Commands
 
 - Run tests: `go test ./...` (filter by name, e.g. `go test ./tests/feature -run Posts`)
+- Tests need a Postgres server reachable at `DATABASE_URL` (for example `postgres://postgres@127.0.0.1/laravel`). They create `laravel_test_N` databases on it.
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`

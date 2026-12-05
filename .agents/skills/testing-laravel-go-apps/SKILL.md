@@ -152,3 +152,5 @@ Use `client.Travel(25 * time.Hour)`, `client.TravelTo(...)`, `client.Freeze()`, 
 go test ./...
 go test ./tests/feature -run TestUsersCanCreateAPost
 ```
+
+Tests need a Postgres server reachable at `DATABASE_URL` (for example `postgres://postgres@127.0.0.1/laravel`). They create `laravel_test_N` databases on it.
