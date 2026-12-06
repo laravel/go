@@ -21,6 +21,42 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
 
+## Application Artisan Shortcuts
+
+Laravel for Go ships many built-in console commands (`migrate`, `migrate:fresh`, `db:seed`, `make:migration`, and more). This application also adds familiar Artisan-style shortcuts that the framework leaves intentionally forward-only or unscaffolded:
+
+### Database
+
+```shell
+laravel migrate:rollback          # Undo the last migration batch
+laravel migrate:rollback --step=1 # Undo the last N migrations
+laravel migrate:reset             # Undo every migration that has run
+laravel migrate:refresh           # Reset, then re-run all migrations
+laravel migrate:refresh --seed    # Refresh, then run seeders
+laravel db:wipe                   # Drop all tables, views, and types
+```
+
+Pass `--force` in production to skip the confirmation prompt, and `--database=name` to target a named connection.
+
+Migrations in this app register optional `Down` functions alongside `Up`. Register new ones in `database/migrations/migrations.go` with both directions so rollback, reset, and refresh can reverse them safely.
+
+### Generators
+
+```shell
+laravel make:model Post       # models/post.go
+laravel make:handler posts    # handlers/posts/posts.go (resource CRUD stubs)
+laravel make:seeder Posts     # database/seeders/posts.go
+laravel make:factory Post     # database/factories/post.go
+```
+
+These mirror PHP Artisan `make:*` workflows for Laravel for Go’s layout. Wire handlers into `routes/`, and register seeders in `database/seeders/seeders.go`, after generating them.
+
+List every available command with:
+
+```shell
+laravel list
+```
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
