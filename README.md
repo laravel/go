@@ -21,6 +21,45 @@ Laravel is accessible, powerful, and provides tools required for large, robust a
 
 Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
 
+## Application Artisan Shortcuts
+
+Laravel for Go ships many built-in console commands (`migrate`, `migrate:fresh`, `db:seed`, `make:migration`, and more). This application also adds familiar Artisan-style shortcuts that the framework leaves intentionally forward-only or unscaffolded:
+
+### Database
+
+```shell
+laravel migrate:rollback          # Undo the last migration batch
+laravel migrate:rollback --step=1 # Undo the last N migrations
+laravel migrate:reset             # Undo every migration that has run
+laravel migrate:refresh           # Reset, then re-run all migrations
+laravel migrate:refresh --seed    # Refresh, then run seeders
+laravel db:wipe                   # Drop all tables, views, and types
+```
+
+Pass `--force` in production to skip the confirmation prompt, and `--database=name` to target a named connection.
+
+Migrations in this app register optional `Down` functions alongside `Up`. Register new ones in `database/migrations/migrations.go` with both directions so rollback, reset, and refresh can reverse them safely.
+
+### Generators
+
+```shell
+laravel make:model Post       # models/post.go
+laravel make:handler posts    # Inertia CRUD handlers under handlers/posts/
+laravel make:request posts    # Store/Update request structs + validation rules
+laravel make:resource posts   # JSON response DTO (API resource)
+laravel make:api posts        # Full API stack: requests → validation → handlers → resource
+laravel make:seeder Posts     # database/seeders/posts.go
+laravel make:factory Post     # database/factories/post.go
+```
+
+`make:api` follows the usual Laravel for Go flow: typed request structs with `Rules()`, lean handlers that call `r.Validate[...]()` and return `web.JSON(...)` through a response resource. Wire `route.Resource(...)` into `routes/api.go` (or `routes/web.go` for Inertia handlers), and register seeders in `database/seeders/seeders.go`.
+
+List every available command with:
+
+```shell
+laravel list
+```
+
 ## Code of Conduct
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
