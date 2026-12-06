@@ -23,3 +23,11 @@ func createUsersTable(ctx context.Context) error {
 
 	return session.CreateTable(ctx)
 }
+
+func dropUsersTable(ctx context.Context) error {
+	if err := schema.DropIfExists(ctx, "sessions"); err != nil {
+		return err
+	}
+
+	return schema.DropIfExists(ctx, "users")
+}

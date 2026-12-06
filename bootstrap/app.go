@@ -40,7 +40,7 @@ func Options() laravel.Options {
 		Views: resources.Views,
 
 		Drivers:    []db.Driver{postgres.Driver},
-		Migrations: migrations.All,
+		Migrations: migrations.DB(migrations.All),
 		Schema:     schema.Dumps,
 		Seeders:    seeders.All,
 
