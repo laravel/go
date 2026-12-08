@@ -35,20 +35,6 @@ func (u User) AuthRememberToken() string {
 	return *u.RememberToken
 }
 
-func (u User) WithAuthRememberToken(token string) User {
-	u.RememberToken = &token
-
-	return u
-}
-
-func (u User) HasVerifiedEmail() bool {
-	return u.EmailVerifiedAt != nil
-}
-
-func (u User) EmailForVerification() string {
-	return u.Email
-}
-
 func CurrentUser(ctx context.Context) *User {
 	return auth.User[User](ctx)
 }
