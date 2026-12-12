@@ -70,7 +70,7 @@ func TestUsersCanCreateAPost(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	response.AssertRedirectToRoute("posts.show", "post", &post)
+	response.AssertRedirectToRoute("posts.show", &post)
 
 	queued.AssertPushed(func(job queuetest.Job[jobs.ProcessPost]) bool {
 		return job.Job.PostID == post.ID
@@ -95,7 +95,7 @@ func TestUsersCanCreateAPost(t *testing.T) {
 
 - Always keep `laraveltest.RefreshDatabase` enabled in `tests/tests.go`. Every test runs in a rolled-back transaction on an isolated database copy, so never write manual table-cleanup code or create tables inside tests (define schema changes in migrations).
 - Never hardcode auto-increment IDs like `1` in assertions—transaction rollbacks do not reset database sequences, so always reference the created model's actual `ID`.
-- Create records inline with `client.Create(factories.User)` and `client.CreateMany(3, factories.Post.For(user))`. When several relationships match, use `For(user, "editor")`. Check `factories.md` first: v0.3.0 requires the name first, as in `For("user", user)`. Add a factory in `database/factories/` for each new model.
+- Create records inline with `client.Create(factories.User)` and `client.CreateMany(3, factories.Post.For(user))`. When several relationships match, use `For(user, "editor")`. Add a factory in `database/factories/` for each new model.
 - Use `client.Seed("posts")` only when a test needs a larger fixture graph, and use `laraveltest.SeedOnce("roles")` beside `RefreshDatabase` in `tests/tests.go` when almost every test needs shared baseline reference data.
 
 ## 3. Faking Subsystems

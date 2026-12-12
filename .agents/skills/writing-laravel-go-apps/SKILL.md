@@ -98,7 +98,7 @@ A handler should read like a short summary of the HTTP exchange:
 3. Perform the action—a model operation, a focused domain function/service via `services.From(r)`, or dispatching a job/event/mail.
 4. Return the response—`inertia.Render(...)`, `web.Redirect(...)`, or `web.JSON(...)`, using `web.Fail(err)` or `web.Abort(status)` on failure.
 
-Prefer inferred names when the installed guides support them: `Latest()` orders by `created_at`, `model.FromRoute[models.Post](r)` binds `{post}`, and `web.RedirectRoute("posts.show", &post)` supplies the only parameter. Keep explicit names for nonstandard columns and parameters, or for v0.3.0 as shown below.
+`Latest()` orders by `created_at` and `model.FromRoute[models.Post](r)` binds `{post}`. Pass a name only for a different column or parameter. For a named route with one parameter, pass the model directly.
 
 ```go
 package posts
@@ -126,7 +126,7 @@ func (f *NewPost) Rules() validation.Rules {
 }
 
 func Index(r *web.Request) *web.Response {
-	posts, err := model.Query[models.Post]().Latest("created_at").Get(r)
+	posts, err := model.Query[models.Post]().Latest().Get(r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -135,7 +135,7 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Show(r *web.Request) *web.Response {
-	post, err := model.FromRoute[models.Post](r, "post")
+	post, err := model.FromRoute[models.Post](r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -179,7 +179,7 @@ Then call it cleanly from a handler, job, or command:
 
 ```go
 func Store(r *web.Request) *web.Response {
-	post, err := model.FromRoute[models.Post](r, "post")
+	post, err := model.FromRoute[models.Post](r)
 	if err != nil {
 		return web.Fail(err)
 	}
@@ -188,7 +188,7 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.RedirectRoute("posts.show", "post", &post)
+	return web.RedirectRoute("posts.show", &post)
 }
 ```
 

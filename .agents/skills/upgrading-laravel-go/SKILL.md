@@ -42,6 +42,8 @@ Locate the bundled documentation directory for the **newly installed** `go.larav
 .agents/skills/writing-laravel-go-apps/scripts/docs-path.sh
 ```
 
+(Or run `go list -m -f '{{.Dir}}/docs' go.laravel.com` directly.)
+
 Read `<docs>/upgrade.md` in full. Always read it *after* bumping `go.mod` so you are reading the new release's upgrade instructions, not the old version's.
 
 ## 4. Apply Applicable Changes in Order
