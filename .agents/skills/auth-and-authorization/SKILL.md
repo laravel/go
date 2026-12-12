@@ -14,8 +14,6 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 - Retrieve the signed-in user with `models.CurrentUser(r)` (which returns `nil` for guests). Protect route groups with auth middleware—don't hand-roll session checks inside handlers.
 - Name core auth routes (such as `.Name("login")`) so guest redirects, password resets, and email verification links resolve to the right URLs.
 - When `authentication.md` includes `auth.AttemptThrottled`, use `auth.AttemptThrottled(r, form.Email, form.Password, form.Remember, rate.PerMinute(5))`. Return `web.Fail(err)` on failure. Laravel counts attempts by login and IP and clears the count on success. Otherwise follow the installed rate limiting guide. Limit reset and verification requests separately.
-- For composable request guards, `auth.Via(apitokens.User).OrSession().Optional()` tries the token, then the session, then allows guests. Use `OrSession` only with session middleware. `Optional` alone ignores session cookies.
-- When available, use `auth.ViaRemember(r)` to detect a login from a remember cookie on this request and `auth.LogoutCurrentDevice(r)` to preserve remembered logins elsewhere. Listen for `auth.LoggedIn[models.User]` for login side effects. Dispatch `auth.Registered[models.User]` yourself after creating the account.
 
 ## Authorization & Policies
 
