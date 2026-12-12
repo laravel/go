@@ -23,8 +23,6 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 - In workflows, keep `Handle(run *workflow.Run) error` deterministic across replays: wrap every side effect or non-deterministic read inside `run.Do` / `run.Step` and suspend with `run.Sleep(...)` or waits—never block a worker goroutine with `time.Sleep`.
 - Keep scheduled callbacks in `commands/schedule.go` thin: dispatch a job or call an action function so the underlying logic can be tested directly with `client.Attempt` or `client.Context()` without running `schedule:run`.
 - Remember that tests route all jobs to the `sync` connection by default unless faked with `queued := queuetest.New(client)`.
-- `queue.JobProcessed` fires after every attempt. Check `e.Outcome == queue.Succeeded` for success. When supported, read `e.Err` for the cause of a retry, failure, or rate-limited release and inspect listener order with `laravel event:list`.
-- For workflow recovery, use `workflow.Runs(ctx, filter)` for summaries and `workflow.Find` for step details when available. `retried, err := workflow.Retry(ctx, id)` reuses completed steps. Handle both errors and `retried == false` instead of starting a duplicate run.
 
 ```go
 // jobs/process_podcast.go
