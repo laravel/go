@@ -198,7 +198,6 @@ Keep scheduled task callbacks thin: point the scheduler in `commands/` at a job 
 
 ## 5. Queries, Security & Framework Idioms
 
-- When the installed guides support defaults, omit the fallback in `env.String`, `env.Int`, and `env.Bool` for `""`, `0`, and `false`. Use `r.Session().ValueOr("theme", "light")` to read a session value with a typed default.
 - Eager load relationships when displaying lists, use relationship counts (`WithCount`) instead of loading full relations just to count them, chunk large datasets, and always pair pagination with a deterministic `OrderBy` (including a unique tie-breaker like `id` when needed).
 - Authentication is not authorization, and validation is not authorization—explicitly authorize protected actions via policies (prefer `404` over `403` when cross-tenant isolation shouldn't reveal whether a record exists). Never interpolate untrusted input into raw SQL (always bind parameters and allow-list user-chosen sort columns), and read environment variables in `services.New` / config rather than scattering env reads in handlers.
 - Pass `context.Context` first to functions that do I/O or read the application scope. From handlers, pass `r` (which implements `context.Context`) rather than `*web.Request` into models, queries, and services.

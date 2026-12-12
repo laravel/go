@@ -46,11 +46,11 @@ Read `<docs>/upgrade.md` in full. Always read it *after* bumping `go.mod` so you
 
 ## 4. Apply Applicable Changes in Order
 
-1. Find every version section in `<docs>/upgrade.md` strictly newer than the starting version up through the new version. Include `Unreleased` last only when targeting a development checkout that contains those changes, even if the version number hasn't changed.
+1. Find every version section in `<docs>/upgrade.md` strictly newer than the starting version up through the new version.
 2. Work through those sections **from oldest to newest** so multi-version jumps apply cleanly.
 3. For each item in a section:
    - Search the application (`bootstrap/`, `routes/`, `handlers/`, `models/`, `policies/`, `actions/`, `services/`, `commands/`, `jobs/`, `events/`, `listeners/`, `workflows/`, `mails/`, `notifications/`, `database/`, `tests/`) using the item's search patterns.
-   - Apply each migration in context. For relationship changes, check `Attach` and `Detach` calls with string IDs even if they compile: a relationship name can become another ID. Use `AttachTo` and `DetachFrom` where the guide calls for them. Leave redirect `WithQuery` alone when renaming model `WithQuery`.
+   - Apply the migration wherever the codebase uses the changed API. Skip items that do not apply to this application.
    - Review any behavioral or default changes (such as config or middleware defaults) against `bootstrap/app.go`, `.env` / `.env.example`, and production settings, and call out anything the user should double-check in deployment environments.
    - Consult the relevant guide in `<docs>/` if you need full signature or behavior details for a migrated API.
 4. Check `.agents/skills/` in this repository for any skill examples that reference changed APIs (for example, policy signatures in `.agents/skills/auth-and-authorization/SKILL.md`) and update them to stay in sync.

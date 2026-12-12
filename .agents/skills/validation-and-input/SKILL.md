@@ -19,9 +19,8 @@ Consult `<docs>/validation.md` and `<docs>/requests.md` (locate via `.agents/ski
 - Use `numeric.Decimal` (never `float64`) for money and exact decimal values.
 - Use `failed, err := validation.Validate(ctx, &input)` when validating a struct outside an HTTP request (such as in an action, job, or command). Validation failures come back in `failed` (`validation.Errors`); `err` only reports a rule that could not run.
 - Keep one-off custom rules inline with `rule.Func(...)` or in the handler package; place reusable rules in `rules/`.
-- When authorization or rules need a route model, set it on an unexported field before calling `r.ValidateInto(&form)`. For a named error bag use `r.ValidateIntoBag("edit", &form)` (`ValidateInInto` on v0.3.0). For a new form use `r.ValidateIn[StorePost]("create")`.
 
-Protect this route with authentication middleware before reading `models.CurrentUser(r).ID`. When the installed routing guide supports single parameters, shorten the redirect to `web.RedirectRoute("posts.show", &post)`.
+Protect this route with authentication middleware before reading `models.CurrentUser(r).ID`.
 
 ```go
 package posts
@@ -58,6 +57,6 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	return web.RedirectRoute("posts.show", "post", &post)
+	return web.RedirectRoute("posts.show", &post)
 }
 ```
