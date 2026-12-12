@@ -39,14 +39,6 @@ type Post struct {
 }
 ```
 
-## Query shortcuts when available in the installed guides
-
-- For literal text search, use `WhereContainsIf(search != "", "title", search)` so `%` and `_` stay literal. Use `WhereEqIf(votes.Present, "votes", votes.Value)` when zero is a valid filter. `WithoutLimit()` keeps the offset, so add `.Offset(0)` to export all matches.
-- `WithWhere("comments", approved)` loads only approved comments for each post. Use `WithRequiredWhere("comments", approved)` to also exclude posts without a match, `HasWhere` to filter without loading, or `WithCountWhere` to count matches.
-- When one relationship matches, use `model.Related[Comment](&post)`, `model.CreateRelated(r, &post, &comment)` or `WhereBelongsTo(&user)`. Put an explicit name last when ambiguous, as in `WhereBelongsTo(&user, "editor")`.
-- Use `model.AttachMissing(r, &post, tags...)` to keep existing links. For IDs or ambiguous relationships, use `AttachMissingTo`, `AttachTo` or `DetachFrom` with the relationship name before the IDs. `Sync` replaces the set.
-- Pass plain values to `db.JSON[T]` columns in model `db.Values`. Give `FirstOrCreate` and `UpdateOrCreate` nonempty lookup attributes.
-
 ## Migrations & Schema
 
 - Generate migrations with `laravel make:migration create_posts_table` (or `go run . make:migration ...`), which writes the file in `database/migrations/` and registers it in `migrations.All` in `database/migrations/migrations.go`. If you write a migration by hand, add it to `migrations.All` yourself or it will never run.
