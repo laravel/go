@@ -9,7 +9,7 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 
 ## Models & Relationships
 
-- Define models in `models/`. When the installed `models.md` includes `model.Model`, embed it to track the database connection and loaded relationships. `post.RelationLoaded("user")` distinguishes a missing user from one you never queried. On v0.3.0 use a plain struct as below.
+- Define models in `models/`. Models include the `model.Model` embed to track the database connection and loaded relationships. `post.RelationLoaded("user")` distinguishes a missing user from one you never queried.
 - Add `json` tags to column fields, use pointers (`*string`, `*time.Time`) for nullable columns, and add `db:",default"` for database defaults.
 - Keep each model, its model-specific enums, and its authorization abilities together in `models/<model>.go` (unless the project already uses a separate `policies/` package), ordered top-down as model, then policy functions. Keep model factories in `database/factories/`.
 - Pass a `context.Context` (`r` from handlers, `ctx` from jobs/actions, `client.Context()` from tests) to `model.Create`, `model.Save`, `model.Delete`, and to the methods that run a `model.Query[T]()` (such as `Get`). `model.Query[T]()` takes no context.
