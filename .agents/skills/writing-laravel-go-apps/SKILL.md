@@ -98,7 +98,7 @@ A handler should read like a short summary of the HTTP exchange:
 3. Perform the action—a model operation, a focused domain function/service via `services.From(r)`, or dispatching a job/event/mail.
 4. Return the response—`inertia.Render(...)`, `web.Redirect(...)`, or `web.JSON(...)`, using `web.Fail(err)` or `web.Abort(status)` on failure.
 
-`Latest()` orders by `created_at` and `model.FromRoute[models.Post](r)` binds `{post}`. Pass a name only for a different column or parameter. For a named route with one parameter, pass the model directly.
+`model.FromRoute[models.Post](r)` binds `{post}`. Pass a name only for a different column or parameter. For a named route with one parameter, pass the model directly. Consult the documentation for more information on what is available to you.
 
 ```go
 package posts
