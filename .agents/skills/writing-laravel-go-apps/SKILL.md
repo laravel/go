@@ -93,12 +93,12 @@ Keeping these packages flat under `handlers/` avoids import collisions and alias
 
 A handler should read like a short summary of the HTTP exchange:
 
-1. Read typed input from the request: body input via `r.Validate[NewPost]()` or `r.Bind[NewPost]()` (body only; never reads query parameters), query parameters via `r.Query[PostFilters]()` or `r.QueryInto(&filters)` (query string only; there are no untyped `r.Input`/`r.String`/`r.File` helpers), route models via `model.FromRoute[models.Post](r, "post")`, and the signed-in user via `models.CurrentUser(r)`.
+1. Read the body with `r.Validate[NewPost]()` or `r.Bind[NewPost]()`, query parameters with `r.Query[PostFilters]()` or `r.QueryInto(&filters)`, route models with `model.FromRoute`, and the signed-in user with `models.CurrentUser(r)`.
 2. Authorize via policies (`auth.Authorize(r, ...)`).
 3. Perform the action—a model operation, a focused domain function/service via `services.From(r)`, or dispatching a job/event/mail.
 4. Return the response—`inertia.Render(...)`, `web.Redirect(...)`, or `web.JSON(...)`, using `web.Fail(err)` or `web.Abort(status)` on failure.
 
-Push reusable multi-step domain operations into plain functions in `actions/` (grouped by domain file, e.g., `actions/posts.go`, `actions/billing.go`), and push external API calls or slow side effects into jobs (`jobs/`) or services (`services/`) rather than growing handler bodies.
+Prefer inferred names when the installed guides support them: `Latest()` orders by `created_at`, `model.FromRoute[models.Post](r)` binds `{post}`, and `web.RedirectRoute("posts.show", &post)` supplies the only parameter. Keep explicit names for nonstandard columns and parameters, or for v0.3.0 as shown below.
 
 ```go
 package posts
@@ -198,6 +198,7 @@ Keep scheduled task callbacks thin: point the scheduler in `commands/` at a job 
 
 ## 5. Queries, Security & Framework Idioms
 
+- When the installed guides support defaults, omit the fallback in `env.String`, `env.Int`, and `env.Bool` for `""`, `0`, and `false`. Use `r.Session().ValueOr("theme", "light")` to read a session value with a typed default.
 - Eager load relationships when displaying lists, use relationship counts (`WithCount`) instead of loading full relations just to count them, chunk large datasets, and always pair pagination with a deterministic `OrderBy` (including a unique tie-breaker like `id` when needed).
 - Authentication is not authorization, and validation is not authorization—explicitly authorize protected actions via policies (prefer `404` over `403` when cross-tenant isolation shouldn't reveal whether a record exists). Never interpolate untrusted input into raw SQL (always bind parameters and allow-list user-chosen sort columns), and read environment variables in `services.New` / config rather than scattering env reads in handlers.
 - Pass `context.Context` first to functions that do I/O or read the application scope. From handlers, pass `r` (which implements `context.Context`) rather than `*web.Request` into models, queries, and services.

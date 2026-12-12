@@ -9,9 +9,10 @@ Consult the installed framework docs (locate via `.agents/skills/writing-laravel
 
 ## Models & Relationships
 
-- Models are plain Go structs in `models/`—do not embed a base type. Add `json` tags on every field, use pointer fields (`*string`, `*time.Time`) for nullable columns, and add `db:",default"` for columns that have database defaults.
+- Define models in `models/`. When the installed `models.md` includes `model.Model`, embed it to track the database connection and loaded relationships. `post.RelationLoaded("user")` distinguishes a missing user from one you never queried. On v0.3.0 use a plain struct as below.
+- Add `json` tags to column fields, use pointers (`*string`, `*time.Time`) for nullable columns, and add `db:",default"` for database defaults.
 - Keep each model, its model-specific enums, and its authorization abilities together in `models/<model>.go` (unless the project already uses a separate `policies/` package), ordered top-down as model, then policy functions. Keep model factories in `database/factories/`.
-- Pass a `context.Context` (`r` from handlers, `ctx` from jobs/actions, `client.Context()` from tests) to `model.Create`, `model.Save`, `model.Delete`, and to the methods that run a `model.Query[T]()` (such as `Get`). `model.Query[T]()` takes no context. Pass the request to `model.FromRoute[T]`—for example `model.FromRoute[models.Post](r, "post")` in a handler.
+- Pass a `context.Context` (`r` from handlers, `ctx` from jobs/actions, `client.Context()` from tests) to `model.Create`, `model.Save`, `model.Delete`, and to the methods that run a `model.Query[T]()` (such as `Get`). `model.Query[T]()` takes no context.
 - Declare relationships with `model` struct tags (`model:"belongs_to"`, `model:"has_many"`, `model:"has_one"`, `model:"belongs_to_many"`) and `json:"...,omitzero"` so unloaded relationships are omitted from JSON.
 - Relationships are never lazy-loaded in Laravel for Go. Eager load what you need with `.With("user", "comments")`, or query them explicitly with `model.Related`.
 - Use `WithCount` instead of loading full relationships just to count them, chunk large datasets rather than loading everything into memory, and pair pagination with a deterministic `OrderBy` (adding a unique tie-breaker like `id` when order matters).
@@ -37,6 +38,14 @@ type Post struct {
 	Comments []Comment `json:"comments,omitzero" model:"has_many"`
 }
 ```
+
+## Query shortcuts when available in the installed guides
+
+- For literal text search, use `WhereContainsIf(search != "", "title", search)` so `%` and `_` stay literal. Use `WhereEqIf(votes.Present, "votes", votes.Value)` when zero is a valid filter. `WithoutLimit()` keeps the offset, so add `.Offset(0)` to export all matches.
+- `WithWhere("comments", approved)` loads only approved comments for each post. Use `WithRequiredWhere("comments", approved)` to also exclude posts without a match, `HasWhere` to filter without loading, or `WithCountWhere` to count matches.
+- When one relationship matches, use `model.Related[Comment](&post)`, `model.CreateRelated(r, &post, &comment)` or `WhereBelongsTo(&user)`. Put an explicit name last when ambiguous, as in `WhereBelongsTo(&user, "editor")`.
+- Use `model.AttachMissing(r, &post, tags...)` to keep existing links. For IDs or ambiguous relationships, use `AttachMissingTo`, `AttachTo` or `DetachFrom` with the relationship name before the IDs. `Sync` replaces the set.
+- Pass plain values to `db.JSON[T]` columns in model `db.Values`. Give `FirstOrCreate` and `UpdateOrCreate` nonempty lookup attributes.
 
 ## Migrations & Schema
 
