@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve Laravel for Go! The best way to contribute is to open an [issue](https://github.com/laravel/go/issues). You may report a bug you've run into or suggest a change you'd like to see.
+Thank you for helping improve Laravel Go! The best way to contribute is to open an [issue](https://github.com/laravel/go/issues). You may report a bug you've run into or suggest a change you'd like to see.
 
 This repository holds the starter application that new Laravel for Go applications are created from. If you've found a bug in the framework itself, such as in routing, validation, or models, please open the issue on [laravel/go-framework](https://github.com/laravel/go-framework/issues) instead.
 
