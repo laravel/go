@@ -28,6 +28,7 @@ Start with `<docs>/documentation.md` for the full table of contents, or open the
 | AI agents, tools, streaming, media, embeddings, classification | `ai.md` |
 | Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
 | Inertia, views, head metadata, Vite | `inertia.md`, `views.md`, `head.md`, `vite.md` |
+| Localization: translations, plurals, request and recipient languages | `localization.md` |
 | Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
 | Testing | `testing.md` |
 
@@ -65,6 +66,7 @@ Write idiomatic Go guided by Laravel's emphasis on clarity and developer ergonom
 | Events & listeners | `events/` and `listeners/` |
 | Feature flags | `features/` |
 | Console commands & schedule | `commands/` (`commands/schedule.go` for the schedule) |
+| Translations | `lang/`, one JSON file per language (e.g., `lang/es.json`), embedded by `lang/lang.go`; `laravel lang:publish es` creates both and adds Laravel's own messages |
 | Application service wiring | `services/services.go` |
 | Shared value objects, enums, custom errors & custom drivers | `support/` (organized by domain when needed, e.g., `support/billing/`) |
 
