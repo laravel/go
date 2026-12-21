@@ -25,6 +25,7 @@ Start with `<docs>/documentation.md` for the full table of contents, or open the
 | Models, relationships, factories, queries, migrations | `models.md`, `model-relationships.md`, `factories.md`, `queries.md`, `migrations.md`, `pagination.md` |
 | Auth, authorization, verification, passwords | `authentication.md`, `authorization.md`, `verification.md`, `passwords.md` |
 | Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md` |
+| AI agents, tools, streaming, media, embeddings, classification | `ai.md` |
 | Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
 | Inertia, views, head metadata, Vite | `inertia.md`, `views.md`, `head.md`, `vite.md` |
 | Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
@@ -58,6 +59,7 @@ Write idiomatic Go guided by Laravel's emphasis on clarity and developer ergonom
 | Reusable domain actions | `actions/` (group related actions by domain file, e.g., `actions/posts.go`, `actions/billing.go`) |
 | Queued jobs & job middleware | `jobs/` |
 | Workflows | `workflows/` |
+| AI agents & shared tools | `agents/` (and `tools/` when shared across multiple agents) |
 | Mailables | `mails/` |
 | Notifications | `notifications/` |
 | Events & listeners | `events/` and `listeners/` |
