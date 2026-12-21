@@ -207,6 +207,5 @@ Keep scheduled task callbacks thin: point the scheduler in `commands/` at a job 
 - Pass `context.Context` first to functions that do I/O or read the application scope. From handlers, pass `r` (which implements `context.Context`) rather than `*web.Request` into models, queries, and services.
 - Handlers return `*web.Response` and fail with `web.Fail(err)` or `web.Abort(status)`. Code below handlers returns errors wrapped with `fmt.Errorf("...: %w", err)`.
 - Always read the current time via `date.Now(ctx)` (not `time.Now()`) so tests can control time with `client.Travel(...)`.
-- If the application has a `lang/` directory, translate the text users see with `lang.Get` and `lang.Choice` from `go.laravel.com/lang`, or `__` and `transChoice` in views, and add each new English string to every language file. React pages can't call these helpers, so pass translated text as props. Translate mail in `Build(ctx)` and notifications in `Messages(ctx, notifiable)`, not in the handler that sends them, so each recipient reads their own language.
 - Add `json` tags on decoded structs (`encoding/json/v2` uses exact field matching).
 - Wire routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services explicitly in `bootstrap/app.go` and `services/services.go`.
