@@ -16,6 +16,9 @@
 /node_modules
 /public/build
 /public/hot
+/storage/database.sqlite
+/storage/database.sqlite-shm
+/storage/database.sqlite-wal
 /storage/framework/air
 /storage/framework/air-queue
 Thumbs.db
